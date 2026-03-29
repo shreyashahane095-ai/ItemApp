@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Process Item";
+}
+
+<h2>Process Item: @ViewBag.ParentName (ID: @ViewBag.ParentId)</h2>
+
+<p>Add up to 3 child items below:</p>
+
+<form action="/Item/Process" method="post">
+    <!-- hidden field to keep track of parent item -->
+    <input type="hidden" name="parentId" value="@ViewBag.ParentId" />
+
+    <table border="1" cellpadding="8" cellspacing="0" style="margin-bottom: 15px;">
+        <thead style="background-color: #efefef;">
+            <tr>
+                <th>#</th>
+                <th>Child Name</th>
+                <th>Child Weight</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < 3; i++)
+            {
+                <tr>
+                    <td>@(i+1)</td>
+                    <td>
+                        <input type="text" name="children[@i].Name" placeholder="Enter name..." />
+                    </td>
+                    <td>
+                        <input type="number" step="0.01" name="children[@i].Weight" value="0.00" min="0" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <button type="submit" style="color:blue; font-weight:bold; padding: 5px 15px;">Process / Add Children</button>
+    
+    <a href="/Item/Index" style="margin-left: 10px;">Back to Home</a>
+</form>

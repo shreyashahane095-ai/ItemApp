@@ -1,0 +1,77 @@
+@model List<ItemApp.Models.Item>
+
+@{
+    ViewData["Title"] = "Items";
+
+    // define recursive function in razor to display simple nested list
+    void DisplayTree(IEnumerable<ItemApp.Models.Item> items)
+    {
+        if (items != null && items.Any())
+        {
+            <ul>
+                @foreach (var c in items)
+                {
+                    <li>
+                        Name: @c.Name | Weight: @c.Weight
+                        
+                        <!-- Simple buttons -->
+                        <a href="/Item/Process/@c.Id" style="margin-left: 10px;">Process</a>
+                        
+                        <!form action="/Item/Delete" method="post" style="display:inline;">
+                            <input type="hidden" name="id" value="@c.Id" />
+                            <button type="submit" style="margin-left:5px; color:red;">Delete</button>
+                        </!form>
+
+                        <!-- recursive call -->
+                        @{
+                            DisplayTree(c.Children);
+                        }
+                    </li>
+                }
+            </ul>
+        }
+    }
+}
+
+<h2>Item Management</h2>
+
+<a href="/Item/Add">Create New Item</a>
+<br /><br />
+
+<h3>All Items (Tree View)</h3>
+<!-- Display items in hierarchical format (simple nested list) -->
+@{
+    DisplayTree(Model);
+}
+
+<hr />
+
+<!-- Display list of items in a simple table -->
+<h3>All Top Level Items (Table View)</h3>
+<table border="1" cellpadding="5" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Weight</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var i in Model)
+        {
+            <tr>
+                <td>@i.Id</td>
+                <td>@i.Name</td>
+                <td>@i.Weight</td>
+                <td>
+                    <a href="/Item/Process/@i.Id">Process</a> | 
+                    <form action="/Item/Delete" method="post" style="display:inline;">
+                        <input type="hidden" name="id" value="@i.Id" />
+                        <button type="submit" style="color:red;">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
